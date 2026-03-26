@@ -8,13 +8,13 @@ A full-stack Instagram-like web app where users can upload images with captions 
 
 ### 📰 Feed Page
 
-![Feed](./screenshots/feed.png)
+![Feed](Screenshots/feed.png)
 
 ### 📤 Create Post
 
-![home](./screenshots/home.png)
+![home](Screenshots/home.png)
 
-> 📌 Add your screenshots inside a `/screenshots` folder
+> 📌 Add your screenshots inside a `/Screenshots` folder
 
 ---
 
