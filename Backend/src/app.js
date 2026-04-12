@@ -1,39 +1,24 @@
 const express = require('express');
-const multer = require('multer')
-const postModel = require('./models/post.model')
-const uploadFile = require('./services/storage.service')
 const cors = require('cors')
+const cookieparser = require('cookie-parser')
 
-const app = express()
-app.use(cors())
-app.use(express.json())
+const postRoutes = require('./routes/post.routes')
+const authRoutes = require('./routes/auth.routes')
+const authMiddleware = require('./middlewares/auth.middleware')
+const userprofileRoutes = require('./routes/userprofile.routes')
 
-const upload = multer({storage : multer.memoryStorage()})
+const app = express();
+app.use(cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true
+}));
+app.use(express.json());
+app.use(cookieparser());
 
 
-app.post('/create-post', upload.single("image") ,async (req,res)=>{
-  
-  const result = await uploadFile(req.file.buffer)
 
-  const posts = await postModel.create({
-    image : result.url,
-    caption : req.body.caption
-  })
-  
-  return res.status(201).json({
-    message : "post created successfully",
-    posts
-  })
-})
-
-app.get('/posts', async (req,res)=>{
-
-  const post = await postModel.find()
-
-  res.status(200).json({
-    message : "Posts fetched successfully",
-    post
-  })
-})
+app.use("/api/auth", authRoutes);
+app.use("/api" , authMiddleware.authUser , postRoutes );
+app.use("/api/profile" , authMiddleware.authUser , userprofileRoutes);
 
 module.exports = app

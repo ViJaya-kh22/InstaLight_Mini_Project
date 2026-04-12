@@ -13,4 +13,10 @@ async function uploadFile(buffer) {
   return result
 }
 
-module.exports = uploadFile
+
+async function deleteFile(fileId) {
+    await client.files.delete(fileId) 
+}
+
+
+module.exports = {uploadFile , deleteFile}

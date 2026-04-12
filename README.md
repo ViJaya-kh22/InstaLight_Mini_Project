@@ -1,154 +1,100 @@
-# 📸 InstaLite — Mini Instagram Clone
+# InstaLight
 
-A full-stack Instagram-like web app where users can upload images with captions and view them in a responsive Pinterest-style feed.
+A full-stack photo sharing app built as part of my MERN stack learning journey.
 
----
-
-## 🚀 Preview
-
-### 📰 Feed Page
-
-![Feed](Screenshots/feed.png)
-
-### 📤 Create Post
-
-![home](Screenshots/home.png)
-
-> 📌 Add your screenshots inside a `/Screenshots` folder
+Live demo: [add link after deploying]
 
 ---
 
-## ✨ Features
+## Features
 
-* 📤 Upload post (image + caption)
-* 🖼️ Cloud image storage (ImageKit)
-* 📰 Dynamic feed from backend
-* 🎨 Responsive Pinterest-style layout
-* ⚡ Full stack integration (React + Express)
-
----
-
-## 🛠️ Tech Stack
-
-**Frontend**
-
-* React.js
-* Tailwind CSS
-* Axios
-
-**Backend**
-
-* Node.js
-* Express.js
-* Multer
-* ImageKit
+- Register and log in with JWT authentication
+- Upload photos with captions (stored on ImageKit)
+- Pinterest-style masonry feed
+- Like posts
+- Delete your posts
+- Edit your profile (username + bio)
+- Profile page with your personal photo grid
+- Protected routes — only logged-in users can access the app
 
 ---
 
-## 📁 Folder Structure
+## Tech stack
 
-```id="sk6i3l"
-instalite/
-│
+**Frontend** — React, Tailwind CSS, Axios, React Router, React Toastify
+
+**Backend** — Node.js, Express, MongoDB, Mongoose, Multer, bcrypt, JWT
+
+**Storage** — ImageKit
+
+---
+
+## Folder structure
+
+instalight/
 ├── frontend/
 │   ├── src/
-│   │   ├── components/pages/
-│   │   │   ├── Feed.jsx
-│   │   │   └── CreatePost.jsx
-│   │   └── App.jsx
-│   │
-│   └── package.json
-│
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── utils/
+│   └── .env
 ├── backend/
-│   ├── models/
-│   ├── services/
-│   │   └── storage.service.js
-│   ├── app.js
-│   └── package.json
-│
-├── screenshots/
-│   ├── feed.png
-│   └── create.png
-│
+│   ├── src/
+│   │   ├── controllers/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── middlewares/
+│   │   └── services/
+│   └── .env
 ├── .gitignore
 └── README.md
-```
-
 ---
 
-## ⚙️ Setup Instructions
+## Running locally
 
-### 1️⃣ Clone Repository
+### Backend
 
-```id="e4w8az"
-git clone https://github.com/ViJaya-kh22/InstaLight_Mini_Project.git
-```
-
----
-
-### 2️⃣ Backend Setup
-
-```id="0b6d8r"
+```bash
 cd backend
 npm install
 ```
 
-Create `.env` file:
+Create a `.env` file:
 
-```id="0q4m8v"
-IMAGEKIT_PUBLIC_KEY=your_key
+PORT=3000
+MONGO_URI=your_mongodb_uri
+JWT_SECRET=your_secret
 IMAGEKIT_PRIVATE_KEY=your_key
-IMAGEKIT_URL_ENDPOINT=your_url
-```
-
-Run backend:
-
-```id="g63r8o"
+CLIENT_URL=http://localhost:5173
+```bash
 npm start
 ```
 
----
+### Frontend
 
-### 3️⃣ Frontend Setup
-
-```id="7yq5gq"
+```bash
 cd frontend
 npm install
+```
+
+Create a `.env` file:
+
+VITE_API_URL=http://localhost:3000/api
+
+```bash
 npm run dev
 ```
 
 ---
 
-## 🌐 API Endpoints
+## Screenshots
 
-* `POST /create-post` → Upload post
-* `GET /posts` → Fetch posts
-
----
-
-## ⚠️ Important Notes
-
-* `.env` file is excluded from GitHub for security
-* Never expose ImageKit private key
-* Add file size & type validation in production
+![Home](screenshots/home.png)
+![Feed](screenshots/feed.png)
+![Profile](screenshots/profile.png)
 
 ---
 
-## 🚀 Future Improvements
+## Author
 
-* 🔐 Authentication system
-* ❤️ Like & comment feature
-* 📌 Save posts
-* 🔄 Infinite scroll
-
----
-
-## 👨‍💻 Author
-
-* Vijaya khavnekar
-
----
-
-## ⭐ Support
-
-If you like this project, give it a star ⭐ on GitHub!
+Vijaya Khavnekar
