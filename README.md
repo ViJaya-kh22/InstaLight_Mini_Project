@@ -46,6 +46,7 @@ A full-stack photo sharing app built as part of my MERN stack learning journey.
 
 ## Folder structure
 
+```
 Insta_light/
 ├── Backend/
 │   ├── src/
@@ -54,7 +55,6 @@ Insta_light/
 │   │   ├── routes/
 │   │   ├── middlewares/
 │   │   └── services/
-│   ├── .env
 │   ├── package.json
 │   └── server.js
 ├── Frontend/
@@ -62,12 +62,13 @@ Insta_light/
 │   │   ├── components/
 │   │   ├── pages/
 │   │   └── utils/
-│   ├── .env
 │   ├── index.html
 │   └── package.json
 ├── Screenshots/
 ├── .gitignore
 └── README.md
+
+```
 ---
 
 ## Running locally
