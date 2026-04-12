@@ -27,16 +27,6 @@ const Feed = () => {
     fetchData();
   }, []);
 
-  const deleteThePost = async (postID) => {
-
-    try {
-      await axiosInstance.delete(`delete/${postID}`)
-      setPost(post.filter((p) => p._id !== postID))
-    } catch (error) {
-      console.log("error in deleteThePost :", error);
-
-    }
-  }
 
   const handleLikes = async (postId) => {
 
@@ -102,12 +92,7 @@ const Feed = () => {
                     />
                     {post.likes ?? 0}
                   </button>
-                  <button
-                    className="p-1 rounded-md text-gray-400 hover:bg-gray-100 hover:text-red-400 transition"
-                    onClick={() => deleteThePost(post._id)}
-                  >
-                    <Trash size={15} />
-                  </button>
+                 
                 </div>
               </div>
             </div>

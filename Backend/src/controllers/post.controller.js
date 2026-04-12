@@ -20,8 +20,8 @@ async function createPost (req,res){
     })
   } 
   catch (error) {
-       console.error("Error in createPost:", err.message)
-        return res.status(500).json({ message: err.message })
+       console.error("Error in createPost:", error.message)
+        return res.status(500).json({ message: error.message })
   }
 }
 
@@ -36,8 +36,8 @@ async function displayPosts(req,res) {
         posts
     })
   } catch (error) {
-     console.error("Error in displayPosts:", err.message)
-    return res.status(500).json({ message: err.message })
+     console.error("Error in displayPosts:", error.message)
+    return res.status(500).json({ message: error.message })
   }
 
 }
