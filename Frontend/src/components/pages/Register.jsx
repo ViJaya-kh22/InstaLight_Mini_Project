@@ -37,7 +37,7 @@ const Register = () => {
 
   return (
     <div className="flex h-screen w-screen justify-center items-center bg-zinc-400">
-      <div className= "h-auto w-[350px] md:w-[400px] md:h-[480px] px-2 rounded-sm bg-white ">
+      <div className= "h-auto w-[300px] md:w-[400px] md:h-[480px] px-2 rounded-sm bg-white ">
          <form
            onSubmit={handleSubmit}
           className="flex flex-col gap-3 p-4 h-full w-full">
